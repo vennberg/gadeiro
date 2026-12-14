@@ -13,6 +13,8 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      // .json é servido com o tipo certo em qualquer servidor; .webmanifest nem sempre
+      manifestFilename: 'manifest.json',
       includeAssets: ['favicon.png', 'apple-touch-icon.png', 'marca.png'],
       workbox: { globPatterns: ['**/*.{js,css,html,png,woff2}'], navigateFallback: `${base}index.html` },
       manifest: {
