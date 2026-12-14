@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@import "@fontsource-variable/outfit";
+
+/* Visual pensado para leitura sob sol forte: fundo claro, tinta quase preta,
+   contornos grossos no lugar de sombras e cinzas, letras e botões grandes. */
+@theme {
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-display: "Outfit Variable", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --color-mata: #05402f;
+  --color-mata-escura: #032a1f;
+  --color-lima: #c8f00f;
+  --color-tinta: #08150f;
+  --color-tinta-2: #2b3a33;
+  --color-palha: #f3f1e7;
+  --color-papel: #ffffff;
+  --color-sangue: #b00020;
+  --color-sol: #ffd21f;
+}
+
+:root {
+  --sombra: 0 14px 30px -18px rgba(8, 21, 15, 0.45);
+}
+
+html {
+  font-size: 18px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  @apply bg-palha text-tinta font-sans antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+h1, h2, h3 {
+  @apply font-display;
+}
+:focus-visible {
+  outline: 4px solid var(--color-lima);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-tinta);
+}
+input, select, textarea {
+  font-size: 1.125rem;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
